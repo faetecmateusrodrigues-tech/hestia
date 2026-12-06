@@ -11,11 +11,13 @@ from sqlalchemy.orm import Session, joinedload
 from app.api.deps import get_client_ip, get_current_user
 from app.core.enums import Role
 from app.core.errors import ApiError
+from app.core.validation import minutes_to_time
 from app.db.models import Reservation, Space, Unit, User
 from app.db.session import get_db
 from app.schemas.common import Page
 from app.schemas.operations import ReservationCreate, ReservationOut, ReservationStatusUpdate
 from app.services.audit import record_audit
+from app.services.notifications import notify, notify_staff
 from app.services.reservations import cancel_reservation, create_reservation
 from app.services.serializers import serialize_reservation
 
@@ -35,6 +37,14 @@ def _get_reservation(db: Session, reservation_id: str) -> Reservation:
     if reservation is None:
         raise ApiError(404, "reservation_not_found", "Reserva não encontrada.")
     return reservation
+
+
+def _summary(reservation: Reservation) -> str:
+    """Human-readable space, date and time used in notification bodies."""
+    start = minutes_to_time(reservation.start_minute)
+    end = minutes_to_time(reservation.end_minute)
+    day = reservation.date.strftime("%d/%m/%Y")
+    return f"{reservation.space.name} em {day}, das {start} às {end}"
 
 
 @router.get("", response_model=Page[ReservationOut])
@@ -93,6 +103,24 @@ def book(
     db: Session = Depends(get_db),
 ) -> ReservationOut:
     reservation = create_reservation(db, user, payload)
+    reservation = _get_reservation(db, reservation.id)
+    summary = _summary(reservation)
+    if reservation.status == "PENDING":
+        notify_staff(
+            db,
+            title="Nova reserva aguardando aprovação",
+            body=f"{user.name} solicitou {summary}.",
+            created_by_id=user.id,
+        )
+    else:
+        notify(
+            db,
+            title="Reserva confirmada",
+            body=f"Sua reserva de {summary} foi confirmada.",
+            audience="USER",
+            recipient_id=reservation.resident_user_id,
+            created_by_id=user.id,
+        )
     record_audit(
         db,
         actor=user,
@@ -115,6 +143,7 @@ def set_status(
     db: Session = Depends(get_db),
 ) -> ReservationOut:
     reservation = _get_reservation(db, reservation_id)
+    previous_status = reservation.status
 
     if payload.status == "CANCELLED":
         cancel_reservation(db, user, reservation)
@@ -123,8 +152,23 @@ def set_status(
         if user.role == Role.RESIDENT:
             raise ApiError(403, "forbidden", "Moradores só podem cancelar reservas.")
         reservation.status = str(payload.status)
-        db.commit()
         action = "reservation.status_changed"
+
+    current_status = reservation.status
+    if (
+        current_status in {"CONFIRMED", "CANCELLED"}
+        and current_status != previous_status
+        and user.id != reservation.resident_user_id
+    ):
+        verb = "confirmada" if current_status == "CONFIRMED" else "cancelada"
+        notify(
+            db,
+            title=f"Reserva {verb}",
+            body=f"Sua reserva de {_summary(reservation)} foi {verb}.",
+            audience="USER",
+            recipient_id=reservation.resident_user_id,
+            created_by_id=user.id,
+        )
 
     record_audit(
         db,

@@ -16,6 +16,7 @@ from app.db.session import get_db
 from app.schemas.common import Page
 from app.schemas.operations import PackageCreate, PackageOut, PackageUpdate
 from app.services.audit import record_audit
+from app.services.notifications import notify_unit_residents
 from app.services.serializers import serialize_package
 
 router = APIRouter(prefix="/packages", tags=["packages"])
@@ -104,6 +105,20 @@ def receive_package(
     )
     db.add(package)
     db.flush()
+    description = package.description.strip()
+    body = f"{description} está aguardando retirada na portaria."
+    if package.recipient:
+        body = (
+            f"Encomenda para {package.recipient.strip()}: "
+            f"{description} aguardando retirada na portaria."
+        )
+    notify_unit_residents(
+        db,
+        unit_id=package.unit_id,
+        title="Encomenda recebida",
+        body=body,
+        created_by_id=actor.id,
+    )
     record_audit(
         db,
         actor=actor,

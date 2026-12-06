@@ -15,6 +15,7 @@ from app.db.session import get_db
 from app.schemas.common import Page
 from app.schemas.operations import MaintenanceCreate, MaintenanceOut, MaintenanceUpdate
 from app.services.audit import record_audit
+from app.services.notifications import notify_unit_residents
 from app.services.serializers import serialize_maintenance
 
 router = APIRouter(prefix="/maintenance", tags=["maintenance"])
@@ -130,6 +131,7 @@ def update_maintenance(
             )
         data["location"] = str(effective_location).strip()
 
+    previous_status = item.status
     for field, value in data.items():
         setattr(item, field, value)
     item.updated_at = datetime.now(timezone.utc)
@@ -137,6 +139,15 @@ def update_maintenance(
         item.closed_at = datetime.now(timezone.utc)
     elif data.get("status") in {"OPEN", "IN_PROGRESS"}:
         item.closed_at = None
+
+    if data.get("status") == "DONE" and previous_status != "DONE" and item.unit_id:
+        notify_unit_residents(
+            db,
+            unit_id=item.unit_id,
+            title="Chamado concluído",
+            body=f'O chamado "{item.title}" foi concluído.',
+            created_by_id=actor.id,
+        )
 
     record_audit(
         db,
