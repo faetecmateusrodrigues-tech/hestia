@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+/*
+ * Héstia visual language: a calm, editorial green.
+ * Paper-like backgrounds, deep moss ink, serif headings and restrained borders.
+ */
+@theme {
+  --color-paper: #f7f4ed;
+  --color-paper-deep: #efe9dc;
+  --color-paper-soft: #fbf9f4;
+  --color-ink: #1b2620;
+  --color-ink-soft: #43524a;
+  --color-muted: #738078;
+  --color-line: #ded7c8;
+  --color-line-strong: #c9c0ad;
+
+  --color-moss-50: #f0f5f1;
+  --color-moss-100: #dce9df;
+  --color-moss-200: #bcd4c2;
+  --color-moss-300: #93b79e;
+  --color-moss-400: #67977a;
+  --color-moss-500: #477a5f;
+  --color-moss-600: #375f4c;
+  --color-moss-700: #315b4d;
+  --color-moss-800: #294a3f;
+  --color-moss-900: #1f3a31;
+
+  --color-clay-100: #f4e4d7;
+  --color-clay-500: #a6653f;
+  --color-clay-700: #7a4527;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", "Iowan Old Style", serif;
+
+  --shadow-card: 0 1px 2px rgb(27 38 32 / 0.06), 0 8px 24px -18px rgb(27 38 32 / 0.35);
+  --shadow-pop: 0 24px 60px -24px rgb(27 38 32 / 0.45);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-moss-200);
+    color: var(--color-moss-900);
+  }
+
+  /* Native selects keep their behaviour but share the app's look. */
+  select {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23738078' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-moss-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: enter 180ms ease-out both;
+  }
+
+  .animate-fade {
+    animation: fade 180ms ease-out both;
+  }
+
+  /* Login showcase: each utility reads its start delay from --d. */
+  .anim-rise {
+    animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+
+  .anim-slide {
+    animation: slide 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+
+  .anim-pop {
+    animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+
+  .anim-grow {
+    animation: grow 0.4s ease-out both;
+    animation-delay: var(--d, 0s);
+  }
+
+  .anim-line {
+    animation: line 0.6s ease-out both;
+    animation-delay: var(--d, 0s);
+  }
+
+  .anim-ping {
+    animation: ping 1.6s ease-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+
+  .anim-progress {
+    animation: progress linear both;
+  }
+
+  .anim-fade {
+    animation: fade 0.3s ease-out both;
+  }
+
+  .anim-dialog {
+    animation: dialog 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .anim-ripple {
+    animation: ripple 0.55s ease-out both;
+  }
+
+  .anim-flash {
+    animation: flash 1.8s ease-out both;
+  }
+
+  .anim-caret {
+    animation: caret 1s steps(1) infinite;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes dialog {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      opacity: 0.9;
+      transform: scale(0.3);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+  }
+
+  @keyframes flash {
+    0%,
+    35% {
+      background-color: rgb(207 224 213 / 0.7);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide {
+    from {
+      opacity: 0;
+      transform: translateX(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes grow {
+    from {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+    to {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes line {
+    from {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    to {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes ping {
+    0% {
+      box-shadow: 0 0 0 0 rgb(166 101 63 / 0.55);
+    }
+    80%,
+    100% {
+      box-shadow: 0 0 0 8px rgb(166 101 63 / 0);
+    }
+  }
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Respect people who ask for less motion: show the final state of every scene. */
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise,
+  .anim-slide,
+  .anim-pop,
+  .anim-grow,
+  .anim-line,
+  .anim-ping,
+  .anim-progress,
+  .anim-fade,
+  .anim-dialog,
+  .anim-ripple,
+  .anim-flash,
+  .anim-caret {
+    animation: none;
+  }
+}
