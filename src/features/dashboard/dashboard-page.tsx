@@ -209,8 +209,8 @@ export function DashboardPage() {
                 <ul className="divide-y divide-line">
                   {data.upcoming_reservations.map((reservation) => (
                     <li key={reservation.id} className="flex items-center gap-4 py-3 first:pt-0">
-                      <div className="flex w-12 shrink-0 flex-col items-center rounded-lg bg-moss-100 py-1.5 text-moss-800">
-                        <span className="font-serif text-lg leading-none font-semibold">
+                      <div className="flex w-14 shrink-0 flex-col items-center rounded-lg bg-moss-100 py-1.5 text-moss-800">
+                        <span className="font-serif text-base leading-none font-semibold">
                           {formatDayMonth(reservation.date)}
                         </span>
                         <span className="text-[10px] uppercase">

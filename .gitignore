@@ -19,6 +19,7 @@ backend/*.egg-info/
 !.env.example
 ADMIN_PASSWORDS.txt
 backend/.env
+logins.txt
 backend/*.db
 backend/*.db-wal
 backend/*.db-shm
@@ -29,3 +30,4 @@ backend/backups/
 Thumbs.db
 .idea/
 .vscode/
+test-results/

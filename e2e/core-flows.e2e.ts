@@ -1,6 +1,5 @@
 import { type Page, expect, test } from '@playwright/test';
 
-import { showcaseLabels as L } from '../src/features/auth/showcase/labels';
 import {
   dialogOf,
   field,
@@ -13,10 +12,75 @@ import {
 } from './helpers';
 
 /**
- * The same four flows the login animation plays, done for real. If one of these
- * fails because a label changed, update src/features/auth/showcase too.
+ * The everyday flows the login animations show (scripts/login-animations), done for real:
+ * receive and pick up a package, book a space, register a visitor, publish a notice.
+ * If one fails because a label changed, update scripts/login-animations/scenes.js too
+ * and render the clips again (pnpm animations:login).
  */
 test.skip(!hasCredentials, missingCredentials);
+
+const L = {
+  packages: {
+    nav: 'Encomendas',
+    open: 'Receber encomenda',
+    dialog: 'Receber encomenda',
+    description: 'Caixa grande — Loggi',
+    descriptionField: 'Descrição',
+    unitField: 'Unidade',
+    unit: 'Bloco A · 101',
+    submit: 'Registrar recebimento',
+    waiting: 'Aguardando retirada',
+    pickedUp: 'Retirada',
+    rowAction: 'Ações da encomenda',
+    pickUpAction: 'Marcar como retirada',
+    confirmTitle: 'Confirmar retirada?',
+    confirm: 'Registrar retirada',
+  },
+  reservations: {
+    nav: 'Reservas',
+    open: 'Nova reserva',
+    dialog: 'Nova reserva',
+    spaceField: 'Espaço',
+    space: 'Salão de festas',
+    dateField: 'Data',
+    startField: 'Início',
+    endField: 'Término',
+    start: '18:00',
+    end: '22:00',
+    submit: 'Confirmar reserva',
+    confirmed: 'Confirmada',
+    conflict: 'Este horário já está reservado para o espaço.',
+  },
+  visitors: {
+    nav: 'Visitantes',
+    open: 'Registrar entrada',
+    dialog: 'Registrar entrada',
+    nameField: 'Nome',
+    name: 'Cláudia Menezes',
+    unitField: 'Unidade visitada',
+    unit: 'Bloco B · 102',
+    submit: 'Registrar entrada',
+    inside: 'No condomínio',
+    rowAction: 'Ações do visitante',
+    exitAction: 'Registrar saída',
+    exitTitle: 'Registrar saída?',
+    closed: 'Encerrada',
+  },
+  notices: {
+    nav: 'Avisos',
+    open: 'Novo aviso',
+    dialog: 'Novo aviso',
+    titleField: 'Título',
+    title: 'Assembleia ordinária',
+    categoryField: 'Categoria',
+    category: 'Assembleia',
+    statusField: 'Situação',
+    status: 'Publicado',
+    bodyField: 'Conteúdo',
+    body: 'Pauta: orçamento anual e taxa condominial. Sábado, 19h, no salão de festas.',
+    submit: 'Salvar aviso',
+  },
+} as const;
 
 async function openAs(page: Page, who: 'admin' | 'porter' | 'resident', path: string) {
   await signIn(page, who);

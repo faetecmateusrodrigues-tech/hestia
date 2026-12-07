@@ -14,7 +14,7 @@ vi.mock('@/app/use-auth', () => ({
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 // The animated panel has its own tests; keep this one about the form.
-vi.mock('./login-showcase', () => ({ LoginShowcase: () => <div data-testid="showcase" /> }));
+vi.mock('./login-video', () => ({ LoginVideo: () => <div data-testid="login-video" /> }));
 
 function renderLogin(initial: string | { pathname: string; state: unknown } = '/login') {
   return render(
@@ -37,7 +37,7 @@ describe('LoginPage', () => {
   it('shows the animated panel and tells people who to ask for access', () => {
     renderLogin();
 
-    expect(screen.getByTestId('showcase')).toBeInTheDocument();
+    expect(screen.getByTestId('login-video')).toBeInTheDocument();
     expect(screen.getByText(/Fale com a administração do condomínio/)).toBeInTheDocument();
     // Accounts are created by the condominium, never from this screen.
     expect(screen.queryByText(/criar conta|cadastre-se/i)).not.toBeInTheDocument();

@@ -10,7 +10,7 @@ import { useAuth } from '@/app/use-auth';
 import { Button, Field, Input } from '@/components/ui/primitives';
 import { ApiError } from '@/lib/api';
 
-import { LoginShowcase } from './login-showcase';
+import { LoginVideo } from './login-video';
 
 const loginSchema = z.object({
   email: z.string().min(1, 'Informe seu e-mail.').email('Informe um e-mail válido.'),
@@ -44,25 +44,25 @@ export function LoginPage() {
 
   return (
     <div className="grid min-h-screen bg-paper lg:grid-cols-[1.15fr_1fr]">
-      {/* Animated brand panel */}
-      <section className="relative hidden overflow-hidden bg-moss-800 px-12 py-10 text-paper lg:flex lg:flex-col xl:px-16">
-        <div className="pointer-events-none absolute -top-32 -right-24 size-[28rem] rounded-full border border-moss-600/50" />
-        <div className="pointer-events-none absolute top-8 right-4 size-64 rounded-full border border-moss-600/40" />
-        <div className="pointer-events-none absolute -bottom-40 -left-32 size-[26rem] rounded-full border border-moss-600/40" />
-
-        <div className="relative mb-10 flex items-center gap-3">
-          <img src="/hestia-logo.svg" alt="" className="size-11 shrink-0" />
-          <div>
-            <p className="font-serif text-2xl font-semibold">Héstia</p>
-            <p className="text-[11px] tracking-[0.18em] text-moss-200 uppercase">
-              Gestão de condomínio
-            </p>
-          </div>
-        </div>
-
-        <div className="relative flex-1">
-          <LoginShowcase />
-        </div>
+      {/* Brand panel: a recording of the real system covers all of it (see scripts/login-video) */}
+      <section className="relative hidden overflow-hidden bg-moss-800 text-paper lg:block">
+        <LoginVideo
+          brand={
+            <div className="flex items-center gap-3">
+              <img src="/hestia-logo.svg" alt="" className="size-10 shrink-0" />
+              <div>
+                <p className="font-serif text-2xl leading-none font-semibold">Héstia</p>
+                <p className="mt-1 text-[11px] tracking-[0.18em] text-moss-200 uppercase">
+                  Gestão de condomínio
+                </p>
+              </div>
+            </div>
+          }
+        />
+        <p className="sr-only">
+          Vídeo de demonstração do Héstia: administração, portaria e moradores usando encomendas,
+          reservas, visitantes, avisos e manutenção.
+        </p>
       </section>
 
       {/* Sign-in form */}

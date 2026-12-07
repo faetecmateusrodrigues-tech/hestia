@@ -27,7 +27,9 @@ function Brand({ compact = false }: { compact?: boolean }) {
       {!compact ? (
         <div className="leading-tight">
           <p className="font-serif text-xl font-semibold text-ink">Héstia</p>
-          <p className="text-[11px] tracking-[0.14em] text-muted uppercase">Gestão de condomínio</p>
+          <p className="text-[10px] tracking-[0.12em] whitespace-nowrap text-muted uppercase">
+            Gestão de condomínio
+          </p>
         </div>
       ) : null}
     </div>

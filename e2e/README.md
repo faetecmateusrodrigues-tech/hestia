@@ -1,7 +1,7 @@
 # Testes de ponta a ponta (Playwright)
 
 Rodam o sistema de verdade no navegador. Cobrem o login, as permissões de cada perfil
-e os quatro fluxos que a animação do login mostra (encomenda, reserva, visitante, aviso).
+e os quatro fluxos do dia a dia que o vídeo do login mostra (encomenda, reserva, visitante, aviso).
 
 ## Antes de rodar
 
@@ -30,10 +30,9 @@ pnpm exec playwright show-report       # relatório do último run
 
 Sem as senhas, os testes que precisam de login são pulados e o resto roda.
 
-## A animação do login e estes testes
+## As animações do login e estes testes
 
-`src/features/auth/showcase/labels.ts` guarda os textos que a animação digita e clica.
-`showcase-flows.e2e.ts` usa os mesmos textos no sistema real, e
-`src/features/auth/showcase/labels.test.ts` confere que eles ainda existem nas telas.
-Se alguém renomear um botão, um desses testes falha e avisa que a animação precisa
-do mesmo ajuste.
+O painel da tela de login toca animações desenhadas que mostram o sistema
+(`scripts/login-animations`). `core-flows.e2e.ts` repete os fluxos principais dele com os
+mesmos textos. Se alguém renomear um botão ou campo, o teste falha; ajuste
+`scripts/login-animations/scenes.js` e gere os clipes de novo (`pnpm animations:login`).
