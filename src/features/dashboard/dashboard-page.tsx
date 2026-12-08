@@ -72,13 +72,13 @@ function MetricCard({
   icon: LucideIcon;
 }) {
   return (
-    <Card className="p-4">
+    <Card className="min-w-0 p-4">
       <div className="flex items-center gap-1.5 text-moss-600">
         <Icon className="size-4 shrink-0" />
         <p className="text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">{label}</p>
       </div>
       <p className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">{value}</p>
-      <p className="mt-0.5 text-xs text-muted">{hint}</p>
+      <p className="mt-0.5 truncate text-xs text-muted">{hint}</p>
     </Card>
   );
 }
@@ -93,7 +93,7 @@ function Panel({
   children: ReactNode;
 }) {
   return (
-    <Card className="flex flex-col">
+    <Card className="flex min-w-0 flex-col">
       <CardHeader className="flex-row items-center justify-between">
         <CardTitle className="text-base">{title}</CardTitle>
         {action ? (
@@ -126,7 +126,7 @@ function DashboardSkeleton() {
           <Skeleton key={metricKey} className="h-32" />
         ))}
       </div>
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Skeleton className="h-64" />
         <Skeleton className="h-64" />
       </div>
@@ -201,14 +201,14 @@ export function DashboardPage() {
             </div>
           ) : null}
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Panel title="Próximas reservas" action={{ to: '/reservas', label: 'Ver todas' }}>
               {data.upcoming_reservations.length === 0 ? (
                 <EmptyLine>Nenhuma reserva futura.</EmptyLine>
               ) : (
                 <ul className="divide-y divide-line">
                   {data.upcoming_reservations.map((reservation) => (
-                    <li key={reservation.id} className="flex items-center gap-4 py-3 first:pt-0">
+                    <li key={reservation.id} className="flex items-center gap-3 py-3 first:pt-0">
                       <div className="flex w-14 shrink-0 flex-col items-center rounded-lg bg-moss-100 py-1.5 text-moss-800">
                         <span className="font-serif text-base leading-none font-semibold">
                           {formatDayMonth(reservation.date)}
@@ -225,8 +225,8 @@ export function DashboardPage() {
                           {reservation.unit_label} · {reservation.resident_name}
                         </p>
                       </div>
-                      <div className="text-right">
-                        <p className="text-sm font-medium text-ink">
+                      <div className="shrink-0 text-right">
+                        <p className="text-sm font-medium text-ink tabular-nums">
                           {reservation.start}–{reservation.end}
                         </p>
                         <Badge tone={reservation.status === 'CONFIRMED' ? 'green' : 'amber'}>
@@ -245,18 +245,18 @@ export function DashboardPage() {
               ) : (
                 <ul className="divide-y divide-line">
                   {data.recent_notices.map((notice) => (
-                    <li key={notice.id} className="space-y-1 py-3 first:pt-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-sm font-medium text-ink">{notice.title}</p>
+                    <li key={notice.id} className="space-y-1.5 py-3 first:pt-0">
+                      <div className="flex items-center gap-2 text-xs text-muted">
                         <Badge tone="neutral">{notice.category}</Badge>
+                        <span>{formatRelative(notice.published_at ?? notice.created_at)}</span>
                       </div>
-                      <p className="line-clamp-2 text-xs text-muted">
+                      <p className="text-[15px] leading-snug font-semibold text-ink sm:text-sm sm:font-medium">
+                        {notice.title}
+                      </p>
+                      <p className="line-clamp-2 text-sm text-muted sm:text-xs">
                         {truncate(notice.body, 160)}
                       </p>
-                      <p className="text-[11px] text-muted">
-                        {notice.author_name} ·{' '}
-                        {formatRelative(notice.published_at ?? notice.created_at)}
-                      </p>
+                      <p className="truncate text-[11px] text-muted">{notice.author_name}</p>
                     </li>
                   ))}
                 </ul>

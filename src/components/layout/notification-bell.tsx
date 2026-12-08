@@ -52,7 +52,7 @@ export function NotificationBell() {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="relative flex size-10 items-center justify-center rounded-full border border-line bg-paper-soft text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink"
+          className="relative flex size-11 items-center justify-center lg:size-10 rounded-full border border-line bg-paper-soft text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink"
           aria-label={`Notificações${unread > 0 ? `, ${unread} não lidas` : ''}`}
         >
           <Bell className="size-4" />

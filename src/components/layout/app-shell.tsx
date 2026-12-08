@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { LogOut, Menu, UserRound, X } from 'lucide-react';
+import { LogOut, UserRound } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils';
 import { type NavSection, findNavItem, navForRole, navSections } from '@/app/navigation';
 import { useAuth } from '@/app/use-auth';
 
+import { MobileNav } from './mobile-nav';
 import { NotificationBell } from './notification-bell';
 
 function Brand({ compact = false }: { compact?: boolean }) {
@@ -36,7 +37,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function SidebarNav({ sections, onNavigate }: { sections: NavSection[]; onNavigate?: () => void }) {
+function SidebarNav({ sections }: { sections: NavSection[] }) {
   return (
     <nav className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {sections.map((section) => (
@@ -51,7 +52,6 @@ function SidebarNav({ sections, onNavigate }: { sections: NavSection[]; onNaviga
                 key={item.to}
                 to={item.to}
                 end={item.end}
-                onClick={onNavigate}
                 className={({ isActive }) =>
                   cn(
                     'flex items-center gap-2.5 rounded-md px-3 py-1 text-sm font-medium transition-colors',
@@ -72,17 +72,22 @@ function SidebarNav({ sections, onNavigate }: { sections: NavSection[]; onNaviga
   );
 }
 
-function UserMenu() {
-  const { user, logout } = useAuth();
+function useSignOut() {
+  const { logout } = useAuth();
   const navigate = useNavigate();
-
-  const signOut = useMutation({
+  return useMutation({
     mutationFn: () => logout.mutateAsync(),
     onSuccess: () => navigate('/login', { replace: true }),
     onError: () => {
       toast.error('Não foi possível encerrar a sessão.');
     },
   });
+}
+
+function UserMenu() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const signOut = useSignOut();
 
   if (!user) {
     return null;
@@ -93,7 +98,8 @@ function UserMenu() {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="flex items-center gap-2 rounded-full border border-line bg-paper-soft py-1 pr-3 pl-1 transition-colors hover:bg-paper-deep"
+          aria-label="Minha conta"
+          className="flex size-11 items-center justify-center rounded-full border border-line bg-paper-soft transition-colors hover:bg-paper-deep sm:size-auto sm:gap-2 sm:py-1 sm:pr-3 sm:pl-1 lg:min-h-0"
         >
           <span className="flex size-8 items-center justify-center rounded-full bg-moss-100 text-xs font-semibold text-moss-800">
             {initials(user.name)}
@@ -129,7 +135,9 @@ function UserMenu() {
 export function AppShell() {
   const { user } = useAuth();
   const location = useLocation();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const signOut = useSignOut();
 
   if (!user) {
     return null;
@@ -145,16 +153,8 @@ export function AppShell() {
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center justify-between border-b border-line px-5">
         <Brand />
-        <button
-          type="button"
-          className="rounded-md p-1 text-muted hover:bg-paper-deep lg:hidden"
-          onClick={() => setMobileOpen(false)}
-          aria-label="Fechar menu"
-        >
-          <X className="size-5" />
-        </button>
       </div>
-      <SidebarNav sections={sections} onNavigate={() => setMobileOpen(false)} />
+      <SidebarNav sections={sections} />
     </div>
   );
 
@@ -165,46 +165,40 @@ export function AppShell() {
         {sidebar}
       </aside>
 
-      {/* Mobile drawer */}
-      {mobileOpen ? (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <button
-            type="button"
-            className="animate-fade absolute inset-0 bg-ink/40 backdrop-blur-[2px]"
-            onClick={() => setMobileOpen(false)}
-            aria-label="Fechar menu"
-          />
-          <aside className="animate-in absolute inset-y-0 left-0 w-72 border-r border-line bg-paper-soft shadow-pop">
-            {sidebar}
-          </aside>
-        </div>
-      ) : null}
-
       <div className="lg:pl-64">
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-paper/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-          <button
-            type="button"
-            className="rounded-md border border-line bg-paper-soft p-2 text-ink-soft lg:hidden"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Abrir menu"
-          >
-            <Menu className="size-5" />
-          </button>
-          <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2.5 lg:hidden">
+            <img src="/hestia-logo.svg" alt="" className="size-8 shrink-0" />
+            <span className="font-serif text-[21px] font-semibold text-ink">Héstia</span>
+          </div>
+          <div className="min-w-0 flex-1 max-lg:hidden">
             <p className="truncate text-[11px] font-semibold tracking-[0.16em] text-muted uppercase">
               Héstia
               <span className="mx-2 text-line-strong">/</span>
               <span className="text-ink-soft">{currentSection?.label ?? 'Minha conta'}</span>
             </p>
           </div>
+          <div className="flex-1 lg:hidden" />
           <NotificationBell />
           <UserMenu />
         </header>
 
-        <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="mx-auto w-full max-w-7xl px-4 pt-6 pb-28 sm:px-6 lg:px-8 lg:py-8">
           <Outlet />
         </main>
       </div>
+
+      <MobileNav
+        user={user}
+        sections={sections}
+        open={menuOpen}
+        onOpenChange={setMenuOpen}
+        onAccount={() => navigate('/conta')}
+        onSignOut={() => {
+          setMenuOpen(false);
+          signOut.mutate();
+        }}
+      />
     </div>
   );
 }
