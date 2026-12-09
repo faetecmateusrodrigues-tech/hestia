@@ -11,13 +11,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.routes import api_router
-from app.core.config import settings
+from app.core.config import BACKEND_DIR, settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import CsrfMiddleware, SecurityHeadersMiddleware
 from app.db.session import run_migrations
+from app.static_files import SPAStaticFiles
 
 logger = logging.getLogger("hestia.app")
+
+# `pnpm build` writes to <repo>/dist; the Docker image copies it to /app/dist.
+FRONTEND_DIR = BACKEND_DIR.parent / "dist"
 
 
 @asynccontextmanager
@@ -61,6 +65,11 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(api_router)
+
+    # Mounted last so API routes always win. Only exists after a frontend build.
+    if FRONTEND_DIR.is_dir():
+        app.mount("/", SPAStaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+
     return app
 
 
