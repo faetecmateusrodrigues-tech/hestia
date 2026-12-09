@@ -1,7 +1,7 @@
 """First-run bootstrap and optional demo data.
 
 Rules that keep installations safe:
-- The first SUPER_ADMIN is created only when the users table is empty.
+- The first SUPER_ADMIN (síndico) is created only when the users table is empty.
 - Passwords always come from the environment; there is no built-in default.
 - Demo data is inserted only once, only into an empty business database, and
   never overwrites real records.
@@ -61,7 +61,7 @@ def _cpf(base_nine: str) -> str:
 
 
 def ensure_super_admin(db: Session) -> bool:
-    """Create the first administrator only when there are no users at all."""
+    """Create the first síndico (SUPER_ADMIN) only when there are no users at all."""
     if int(db.scalar(select(func.count()).select_from(User)) or 0) > 0:
         return False
 
@@ -76,7 +76,7 @@ def ensure_super_admin(db: Session) -> bool:
     db.add(admin)
     db.add(AppMeta(key="bootstrapped_at", value=_utc_now().isoformat()))
     db.commit()
-    logger.info("SUPER_ADMIN created for %s", admin.email)
+    logger.info("Síndico (SUPER_ADMIN) created for %s", admin.email)
     return True
 
 
@@ -166,8 +166,8 @@ def seed_demo(db: Session) -> bool:
     # --- People ------------------------------------------------------------
     admin_user = _create_user(
         db,
-        name="Síndico Héstia",
-        email="sindico@hestia.local",
+        name="Administrador Héstia",
+        email="administrador@hestia.local",
         password=password,
         role="ADMIN",
     )

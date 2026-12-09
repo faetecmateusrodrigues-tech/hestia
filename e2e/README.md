@@ -12,7 +12,7 @@ e os quatro fluxos do dia a dia que o vídeo do login mostra (encomenda, reserva
 
    | Variável | O que é |
    | --- | --- |
-   | `E2E_ADMIN_PASSWORD` | senha do super administrador (`SUPER_ADMIN_PASSWORD`) |
+   | `E2E_ADMIN_PASSWORD` | senha do síndico (`SUPER_ADMIN_PASSWORD`) |
    | `E2E_DEMO_PASSWORD` | senha do porteiro e do morador de demonstração (`DEMO_PASSWORD`) |
    | `E2E_ADMIN_EMAIL`, `E2E_PORTER_EMAIL`, `E2E_RESIDENT_EMAIL` | opcionais; padrão `admin@`, `portaria@` e `ana@hestia.local` |
    | `E2E_BASE_URL` | opcional; use para testar um servidor já no ar |

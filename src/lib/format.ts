@@ -11,7 +11,7 @@ import { ptBR } from 'date-fns/locale';
 type LabelMap = Record<string, string>;
 
 export const roleLabels: LabelMap = {
-  SUPER_ADMIN: 'Super administrador',
+  SUPER_ADMIN: 'Síndico',
   ADMIN: 'Administrador',
   PORTER: 'Portaria',
   RESIDENT: 'Morador',

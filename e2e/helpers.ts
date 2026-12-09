@@ -10,7 +10,7 @@ export const accounts: Record<
     email: process.env.E2E_ADMIN_EMAIL ?? 'admin@hestia.local',
     password: process.env.E2E_ADMIN_PASSWORD,
     greeting: /Olá, Administração\./,
-    role: /Super administrador/i,
+    role: /Síndico/i,
   },
   porter: {
     email: process.env.E2E_PORTER_EMAIL ?? 'portaria@hestia.local',

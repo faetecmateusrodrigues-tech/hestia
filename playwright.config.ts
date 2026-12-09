@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  *   pnpm test:e2e
  *
  * They need the demo data (SEED_DEMO) and the passwords of the demo accounts:
- *   E2E_ADMIN_PASSWORD  password of the super administrator (SUPER_ADMIN_PASSWORD)
+ *   E2E_ADMIN_PASSWORD  password of the síndico (SUPER_ADMIN_PASSWORD)
  *   E2E_DEMO_PASSWORD   password shared by the demo porter and resident (DEMO_PASSWORD)
  * See e2e/README.md. Tests create their own records with unique names, so they can
  * run many times against the same database. Run them on a development database.

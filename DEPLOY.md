@@ -50,9 +50,9 @@ DATABASE_URL=postgresql+psycopg://usuario:senha@host.neon.tech/banco?sslmode=req
 | `ACCESS_TOKEN_MINUTES` | `480` |
 | `FRONTEND_ORIGIN` | URL final do serviço, ex.: `https://hestia.onrender.com` |
 | `COOKIE_SECURE` | `true` |
-| `SUPER_ADMIN_EMAIL` | e-mail do administrador |
-| `SUPER_ADMIN_NAME` | nome exibido do administrador |
-| `SUPER_ADMIN_PASSWORD` | senha forte do administrador |
+| `SUPER_ADMIN_EMAIL` | e-mail do síndico |
+| `SUPER_ADMIN_NAME` | nome exibido do síndico |
+| `SUPER_ADMIN_PASSWORD` | senha forte do síndico |
 | `SEED_DEMO` | `true` para criar os dados de demonstração |
 | `DEMO_PASSWORD` | senha dos usuários de demonstração |
 | `AUTO_MIGRATE` | `false` (o container já roda `app.cli init` antes de subir) |
@@ -66,15 +66,20 @@ domínio final.
 O container executa `python -m app.cli init` antes de subir a API. Isso:
 
 - aplica as migrações do Alembic;
-- cria o `SUPER_ADMIN` se o banco estiver vazio;
+- cria o `SUPER_ADMIN` (síndico) se o banco estiver vazio;
 - insere os dados de demonstração se `SEED_DEMO=true`.
 
-Entre com `SUPER_ADMIN_EMAIL` e `SUPER_ADMIN_PASSWORD`. Os usuários de
-demonstração criados pelo seed usam `DEMO_PASSWORD`:
+Entre com `SUPER_ADMIN_EMAIL` e `SUPER_ADMIN_PASSWORD` para acessar como
+**síndico**. O síndico tem acesso a todos os módulos, cria administradores e vê
+a auditoria. Os usuários de demonstração criados pelo seed usam `DEMO_PASSWORD`:
 
-- `sindico@hestia.local` — administrador
+- `admin@hestia.local` — síndico (conta principal, cria administradores)
+- `administrador@hestia.local` — administrador (gestão, sem criar administradores)
 - `portaria@hestia.local` — portaria
 - `ana@hestia.local`, `carlos@hestia.local`, `mariana@hestia.local` — moradores
+
+Em instalações antigas, a migração renomeia automaticamente a conta de
+demonstração `sindico@hestia.local` para `administrador@hestia.local`.
 
 O seed nunca sobrescreve um banco que já tem dados.
 

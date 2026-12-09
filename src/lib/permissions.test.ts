@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { isAdmin, isResident, isStaff, isSuperAdmin } from './permissions';
 
 describe('role predicates', () => {
-  it('treats administrators and super administrators as admins', () => {
+  it('treats administrators and the síndico as admins', () => {
     expect(isAdmin('ADMIN')).toBe(true);
     expect(isAdmin('SUPER_ADMIN')).toBe(true);
     expect(isAdmin('PORTER')).toBe(false);
@@ -11,7 +11,7 @@ describe('role predicates', () => {
     expect(isAdmin(undefined)).toBe(false);
   });
 
-  it('identifies only the super administrator', () => {
+  it('identifies only the síndico', () => {
     expect(isSuperAdmin('SUPER_ADMIN')).toBe(true);
     expect(isSuperAdmin('ADMIN')).toBe(false);
     expect(isSuperAdmin(undefined)).toBe(false);

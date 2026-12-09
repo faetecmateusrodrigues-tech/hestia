@@ -80,7 +80,7 @@ class Settings(BaseSettings):
     def require_super_admin_password(self) -> str:
         if self.super_admin_password is None or not self.super_admin_password.get_secret_value():
             raise RuntimeError(
-                "SUPER_ADMIN_PASSWORD is required to create the first account. "
+                "SUPER_ADMIN_PASSWORD is required to create the first síndico account. "
                 "Run `pnpm setup` to generate a secure value."
             )
         return self.super_admin_password.get_secret_value()

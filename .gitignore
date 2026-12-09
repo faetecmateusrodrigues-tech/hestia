@@ -18,12 +18,17 @@ backend/*.egg-info/
 .env.*
 !.env.example
 ADMIN_PASSWORDS.txt
+RENDER-PREENCHER.txt
 backend/.env
 logins.txt
 backend/*.db
 backend/*.db-wal
 backend/*.db-shm
 backend/backups/
+
+# Generated screenshots and archives
+screenshots/
+hestia-prints.zip
 
 # OS / editors
 .DS_Store

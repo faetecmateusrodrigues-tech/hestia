@@ -15,7 +15,7 @@ from app.core.logging import configure_logging
 def cmd_init() -> int:
     run_migrations()
     initialize_system()
-    print(f"Banco pronto. Administrador principal: {settings.super_admin_email}")
+    print(f"Banco pronto. Síndico principal: {settings.super_admin_email}")
     return 0
 
 

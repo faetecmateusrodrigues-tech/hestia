@@ -100,8 +100,8 @@ function CreateAdminDialog({
         <DialogHeader>
           <DialogTitle>Novo administrador</DialogTitle>
           <DialogDescription>
-            Administradores acessam todos os módulos de gestão, exceto contas de super administrador
-            e auditoria.
+            Administradores acessam todos os módulos de gestão, exceto contas de síndico e
+            auditoria.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -391,7 +391,7 @@ export function AdminsPage() {
     <PageContainer>
       <PageHeader
         title="Administradores"
-        description="Contas com acesso à gestão. O super administrador é protegido e não pode ser editado por aqui."
+        description="Contas com acesso à gestão. O síndico é protegido e não pode ser editado por aqui."
         actions={
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="size-4" /> Novo administrador
