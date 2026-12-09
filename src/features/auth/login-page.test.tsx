@@ -43,6 +43,11 @@ describe('LoginPage', () => {
     expect(screen.queryByText(/criar conta|cadastre-se/i)).not.toBeInTheDocument();
   });
 
+  it('offers the tour on small screens, with no account creation', () => {
+    renderLogin();
+    expect(screen.getByRole('button', { name: /ver como funciona/i })).toBeInTheDocument();
+  });
+
   it('validates empty and malformed input before calling the API', async () => {
     const user = userEvent.setup();
     renderLogin();
@@ -71,7 +76,7 @@ describe('LoginPage', () => {
   });
 
   it('signs in and goes to the painel', async () => {
-    mutateAsync.mockResolvedValue({});
+    mutateAsync.mockResolvedValue({ user: { role: 'PORTER' } });
     const user = userEvent.setup();
     renderLogin();
 
@@ -86,7 +91,7 @@ describe('LoginPage', () => {
   });
 
   it('returns to the page the person tried to open', async () => {
-    mutateAsync.mockResolvedValue({});
+    mutateAsync.mockResolvedValue({ user: { role: 'PORTER' } });
     const user = userEvent.setup();
     renderLogin({ pathname: '/login', state: { from: '/reservas' } });
 

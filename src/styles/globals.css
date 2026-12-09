@@ -132,6 +132,15 @@
     }
   }
 
+  @keyframes tour-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
   @keyframes fade {
     from {
       opacity: 0;

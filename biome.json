@@ -6,7 +6,8 @@
       "node_modules",
       "backend/.venv",
       "backend/hestia.db",
-      "scripts/login-animations"
+      "scripts/login-animations",
+      "public/login"
     ]
   },
   "formatter": {

@@ -10,7 +10,9 @@ import { useAuth } from '@/app/use-auth';
 import { Button, Field, Input } from '@/components/ui/primitives';
 import { ApiError } from '@/lib/api';
 
+import { LoginTour } from './login-tour';
 import { LoginVideo } from './login-video';
+import { rememberRole } from './tour';
 
 const loginSchema = z.object({
   email: z.string().min(1, 'Informe seu e-mail.').email('Informe um e-mail válido.'),
@@ -33,7 +35,8 @@ export function LoginPage() {
 
   const submit = form.handleSubmit(async (values) => {
     try {
-      await login.mutateAsync(values);
+      const session = await login.mutateAsync(values);
+      rememberRole(session.user.role);
       toast.success('Bem-vindo de volta.');
       navigate(from, { replace: true });
     } catch (error) {
@@ -68,7 +71,7 @@ export function LoginPage() {
       {/* Sign-in form */}
       <section className="flex flex-col">
         {/* Compact brand band for small screens */}
-        <div className="relative overflow-hidden bg-moss-800 px-6 pt-10 pb-12 text-paper lg:hidden">
+        <div className="relative overflow-hidden bg-moss-800 px-6 pt-10 pb-14 text-paper lg:hidden">
           <div className="pointer-events-none absolute -top-16 -right-12 size-56 rounded-full border border-moss-600/50" />
           <div className="relative flex items-center gap-3">
             <img src="/hestia-logo.svg" alt="" className="size-11 shrink-0" />
@@ -79,9 +82,9 @@ export function LoginPage() {
               </p>
             </div>
           </div>
-          <p className="relative mt-6 max-w-xs font-serif text-xl leading-snug">
-            Encomendas, reservas, visitantes e avisos num só lugar.
-          </p>
+          <div className="relative mt-6">
+            <LoginTour />
+          </div>
         </div>
 
         <div className="relative -mt-6 flex flex-1 items-start justify-center px-5 pb-10 sm:px-10 lg:mt-0 lg:items-center lg:py-12">
