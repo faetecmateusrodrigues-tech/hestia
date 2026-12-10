@@ -4,7 +4,16 @@ import { type ComponentPropsWithoutRef, type ComponentRef, forwardRef } from 're
 
 import { cn } from '@/lib/utils';
 
-export const DropdownMenu = DropdownMenuPrimitive.Root;
+/**
+ * Non-modal on purpose: a modal menu locks the page scroll, which on phones un-sticks the top
+ * bar and leaves the open menu far from the button that opened it.
+ */
+export function DropdownMenu({
+  modal = false,
+  ...props
+}: ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Root>) {
+  return <DropdownMenuPrimitive.Root modal={modal} {...props} />;
+}
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
 export const DropdownMenuGroup = DropdownMenuPrimitive.Group;
 

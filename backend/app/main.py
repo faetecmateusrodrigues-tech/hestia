@@ -20,7 +20,7 @@ from app.static_files import SPAStaticFiles
 
 logger = logging.getLogger("hestia.app")
 
-# `pnpm build` writes to <repo>/dist; the Docker image copies it to /app/dist.
+# `pnpm build` writes to <repo>/dist; the API serves it from there.
 FRONTEND_DIR = BACKEND_DIR.parent / "dist"
 
 

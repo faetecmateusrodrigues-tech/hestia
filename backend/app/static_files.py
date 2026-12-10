@@ -1,8 +1,8 @@
 """Serve the built React app from the API process.
 
-On Render (and in any single-container deployment) the frontend and the API
-share one origin. That keeps the HttpOnly session cookie and the CSRF
-double-submit cookie on the same site, so no CORS or proxy is needed.
+The API serves the compiled frontend itself, so both share one origin. That
+keeps the HttpOnly session cookie and the CSRF double-submit cookie on the same
+site, so no CORS or proxy is needed in production.
 """
 
 from __future__ import annotations

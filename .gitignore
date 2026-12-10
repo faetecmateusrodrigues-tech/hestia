@@ -28,7 +28,8 @@ backend/backups/
 
 # Generated screenshots and archives
 screenshots/
-hestia-prints.zip
+playwright-report/
+*.zip
 
 # OS / editors
 .DS_Store
